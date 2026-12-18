@@ -1,0 +1,29 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+
+numpy==2.5.5
+Pillow==13.0.0
+scipy==1.18.1
+opencv-python==5.1.0.95
+matplotlib==3.11.2
+pandas==3.1.2
+
+
+# Model dependencies
+timm==1.0.32
+einops==0.8.2
+pytorch-lightning==2.1.2
+pytorch-metric-learning==3.0.5
+torchmetrics==1.9.0
+huggingface-hub==2.7.0
+h5py==3.16.0
+fast-pytorch-kmeans==0.2.2
+
+# Utilities
+gdown==6.5.2
+tqdm==4.70.1
+
+# Compatibility
+setuptools==80.10.2

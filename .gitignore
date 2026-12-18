@@ -1,0 +1,60 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Dataset: photos and annotations are provided separately
+data/kubsu/database/
+data/kubsu/queries/
+
+# Generated features and experiment outputs
+features/
+results/
+
+# Pixi environment and caches
+third_party/Patch-NetVLAD/.pixi/
+.pixi/
+.cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pretrained model weights
+*.pth
+*.pt
+*.ckpt
+*.mat
+*.onnx
+*.safetensors
+
+# Model checkpoints and downloaded weights
+models/**/checkpoints/
+models/**/weights/
+
+# Patch-NetVLAD pretrained checkpoints
+*.pth.tar
+
+data/kubsu/annotations/
+
+data/temporary/
+data/test_query.jpg
