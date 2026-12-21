@@ -1,6 +1,7 @@
 ﻿import argparse
 import csv
 import json
+import os
 import random
 import time
 from pathlib import Path
@@ -23,11 +24,21 @@ from src.model_manager import ModelManager
 from src.retrieval import ImageRetriever
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 COCO_DIR = Path(
-    r"D:\VPR-KubSU-External\MSLS\coco-val2017\images\val2017"
+    os.environ.get(
+        "VPR_COCO_DIR",
+        str(PROJECT_ROOT / "external_data" / "coco-val2017" / "images" / "val2017"),
+    )
 )
 
-CACHE_DIR = Path(r"D:\VPR-KubSU-External\COCO_descriptors")
+CACHE_DIR = Path(
+    os.environ.get(
+        "VPR_CACHE_DIR",
+        str(PROJECT_ROOT / "external_cache" / "COCO_descriptors"),
+    )
+)
 
 OUTPUT_DIR = RESULTS_DIR / "kubsu" / "distractor_robustness"
 

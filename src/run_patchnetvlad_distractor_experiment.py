@@ -4,6 +4,7 @@ import configparser
 import csv
 import importlib
 import json
+import os
 import random
 import shutil
 import sys
@@ -59,11 +60,17 @@ from src.run_distractor_experiment import load_ground_truth
 
 
 COCO_DIR = Path(
-    r"D:\VPR-KubSU-External\MSLS\coco-val2017\images\val2017"
+    os.environ.get(
+        "VPR_COCO_DIR",
+        str(PROJECT_ROOT / "external_data" / "coco-val2017" / "images" / "val2017"),
+    )
 )
 
 CACHE_DIR = Path(
-    r"D:\VPR-KubSU-External\PatchNetVLAD_distractor_cache"
+    os.environ.get(
+        "VPR_PATCHNETVLAD_CACHE_DIR",
+        str(PROJECT_ROOT / "external_cache" / "PatchNetVLAD_distractor_cache"),
+    )
 )
 
 OUTPUT_DIR = (
