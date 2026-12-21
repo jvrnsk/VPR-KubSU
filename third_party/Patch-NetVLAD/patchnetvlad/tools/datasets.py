@@ -1,4 +1,4 @@
-'''
+﻿'''
 Copyright (c) 2021 Stephen Hausler, Sourav Garg, Ming Xu, Michael Milford and Tobias Fischer
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -84,7 +84,7 @@ class PlaceDataset(data.Dataset):
         self.mytransform = input_transform(self.resize)
 
     def __getitem__(self, index):
-        img = Image.open(self.images[index])
+        img = Image.open(self.images[index]).convert('RGB').convert('RGB')
         img = self.mytransform(img)
 
         return img, index
@@ -124,3 +124,5 @@ class PlaceDataset(data.Dataset):
         print('Parsing ground truth data file...')
         gtdata = np.load(gtfile)
         return gtdata['utmQ'], gtdata['utmDb'], gtdata['posDistThr']
+
+
