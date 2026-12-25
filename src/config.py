@@ -36,8 +36,9 @@ DEVICE = torch.device(
 )
 
 
-# Параметры обработки изображений
-IMAGE_SIZE = (480, 640)
+# Параметры предобработки изображений
+# Используется адаптерами CosPlace и EigenPlaces
+COSPLACE_EIGENPLACES_IMAGE_SIZE = (480, 640)
 
 IMAGE_EXTENSIONS = {
     ".jpg",
@@ -59,10 +60,6 @@ RECALL_AT_N = [1, 5, 10]
 
 
 # Настройки экспериментов
-BATCH_SIZE = 8
-
-NUM_WORKERS = 0
-
 RANDOM_SEED = 42
 
 
@@ -80,7 +77,10 @@ def print_config():
     print(f"Queries directory: {QUERIES_DIR}")
     print(f"Annotations directory: {ANNOTATIONS_DIR}")
     print(f"Device: {DEVICE}")
-    print(f"Image size: {IMAGE_SIZE}")
+    print(
+        "CosPlace/EigenPlaces image size: "
+        f"{COSPLACE_EIGENPLACES_IMAGE_SIZE}"
+    )
     print(f"Top-K: {TOP_K}")
     print(f"Similarity metric: {SIMILARITY_METRIC}")
     print(f"Recall metrics: {RECALL_AT_N}")
