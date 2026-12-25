@@ -1,4 +1,3 @@
-
 from abc import ABC, abstractmethod
 
 import torch
@@ -6,7 +5,7 @@ from PIL import Image
 from torchvision import transforms
 from torchvision.transforms import InterpolationMode
 
-from src.config import IMAGE_SIZE
+from src.config import COSPLACE_EIGENPLACES_IMAGE_SIZE
 
 
 class ModelAdapter(ABC):
@@ -46,7 +45,7 @@ class TorchVPRAdapter(ModelAdapter):
         )
 
         self.transform = transforms.Compose([
-            transforms.Resize(IMAGE_SIZE),
+            transforms.Resize(COSPLACE_EIGENPLACES_IMAGE_SIZE),
             transforms.ToTensor(),
             transforms.Normalize(
                 mean=[0.485, 0.456, 0.406],
